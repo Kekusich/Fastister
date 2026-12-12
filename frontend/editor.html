@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактор - Fastister</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="editor-page">
+  <header class="topbar">
+    <a class="brand" href="index.html">Fastister</a>
+
+    <div class="menu-wrap">
+      <button class="nav-btn" id="btn-file" type="button" aria-haspopup="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        <span>Файл</span>
+      </button>
+      <div class="menu" id="file-menu" hidden>
+        <button class="menu-item" id="mi-new" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Новый холст
+        </button>
+        <button class="menu-item" id="mi-open" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          Открыть файл…
+        </button>
+        <div class="menu-sep"></div>
+        <button class="menu-item" id="mi-save" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+          Сохранить в альбом
+        </button>
+        <button class="menu-item" id="mi-png" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Скачать PNG
+        </button>
+        <button class="menu-item" id="mi-webp" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Скачать WebP
+        </button>
+      </div>
+    </div>
+
+    <button class="nav-btn" id="btn-settings" type="button" title="Размер холста и DPI">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </button>
+    <a class="nav-btn" href="help.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Справочник</span>
+    </a>
+    <a class="nav-btn" href="profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Профиль</span>
+    </a>
+    <a class="nav-btn" href="support.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Поддержка</span>
+    </a>
+
+    <span class="spacer"></span>
+    <span class="zoom-label" id="zoom-value" title="Сбросить масштаб">100%</span>
+    <button class="icon-btn" id="btn-undo" type="button" title="Отменить (Ctrl+Z)" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+      Undo
+    </button>
+    <button class="icon-btn" id="btn-redo" type="button" title="Вернуть (Ctrl+Y)" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/></svg>
+      Redo
+    </button>
+  </header>
+
+  <div class="editor">
+    <aside class="tools">
+      <div class="dock" id="toolbar">
+        <button class="tool-btn active" data-tool="brush" title="Кисть" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="Ластик (стирает до прозрачности)" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="rect" title="Прямоугольник (контур)" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="fill" title="Заливка связной области" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="picker" title="Пипетка" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="crop" title="Кадрирование — в разработке" type="button" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="move" title="Перемещение холста" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="zoom" title="Масштаб: клик — приблизить, Alt+клик — отдалить" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="canvas-area" id="canvas-area">
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        <span>Нет открытого изображения</span>
+      </div>
+      <div class="canvas-stack" id="canvas-stack" hidden>
+        <canvas id="canvas-base" width="1" height="1"></canvas>
+        <canvas id="canvas-preview" width="1" height="1"></canvas>
+      </div>
+    </main>
+
+    <aside class="props">
+      <section class="props-section">
+        <h4>Предпросмотр</h4>
+        <div class="preview-box">
+          <svg id="preview-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          <canvas id="preview-thumb" width="216" height="120" hidden></canvas>
+        </div>
+      </section>
+
+      <section class="props-section">
+        <h4>Слои</h4>
+        <div id="layers-list">
+          <div class="layer-row">
+            <button class="lr-btn" id="layer-eye" type="button" title="Скрыть/показать слой">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+            <span class="lr-name">Фон</span>
+            <button class="lr-btn" id="layer-lock" type="button" title="Заблокировать слой">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="props-section">
+        <h4>RGB Палитра</h4>
+        <div class="wheel-row">
+          <canvas id="wheel" width="118" height="118" title="Выберите цвет"></canvas>
+          <div class="rgb-inputs">
+            <div class="rgb-row"><label for="rgb-r">R:</label><input type="number" id="rgb-r" min="0" max="255" value="255"></div>
+            <div class="rgb-row"><label for="rgb-g">G:</label><input type="number" id="rgb-g" min="0" max="255" value="0"></div>
+            <div class="rgb-row"><label for="rgb-b">B:</label><input type="number" id="rgb-b" min="0" max="255" value="0"></div>
+          </div>
+        </div>
+        <div class="swatches" id="recent-colors" title="Последние 10 цветов"></div>
+      </section>
+
+      <section class="props-section">
+        <h4>Инструмент</h4>
+        <div class="field" style="margin-bottom:12px">
+          <label for="thickness" style="margin-bottom:5px">Толщина линии</label>
+          <div class="slider-row">
+            <input type="range" id="thickness" min="1" max="200" value="6">
+            <span class="val" id="thickness-value">6 px</span>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="opacity" style="margin-bottom:5px">Прозрачность кисти</label>
+          <div class="slider-row">
+            <input type="range" id="opacity" min="5" max="100" value="100">
+            <span class="val" id="opacity-value">100%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="props-section">
+        <h4>Информация</h4>
+        <div class="info-row"><span class="k">Размер</span><span class="v" id="info-size">—</span></div>
+        <div class="info-row"><span class="k">Пикселей на дюйм</span><span class="v">96</span></div>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="new-canvas-dialog">
+    <h3>Новый холст</h3>
+    <form id="new-canvas-form" method="dialog" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="nc-width">Ширина</label>
+          <input class="input" type="number" id="nc-width" min="1" max="10000" value="800" required>
+        </div>
+        <div class="field">
+          <label for="nc-height">Высота</label>
+          <input class="input" type="number" id="nc-height" min="1" max="10000" value="600" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="nc-unit">Единицы</label>
+          <select class="input" id="nc-unit">
+            <option value="px" selected>Пиксели</option>
+            <option value="cm">Сантиметры</option>
+            <option value="mm">Миллиметры</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nc-dpi">DPI (для см/мм)</label>
+          <input class="input" type="number" id="nc-dpi" min="10" max="1200" value="96">
+        </div>
+      </div>
+      <p class="hint" style="margin-bottom:16px">Максимум — 10 000 × 10 000 пикселей. Текущий рисунок будет заменён.</p>
+      <div class="support-foot" style="justify-content:flex-end">
+        <button class="btn btn-secondary" id="nc-cancel" type="button" style="height:38px">Отмена</button>
+        <button class="btn" id="nc-create" type="submit" style="height:38px">Создать</button>
+      </div>
+    </form>
+  </dialog>
+
+  <input type="file" id="file-input" accept="image/png,image/webp,image/*" hidden>
+
+  <script src="js/api.js"></script>
+  <script src="js/editor/palette.js"></script>
+  <script src="js/editor/history.js"></script>
+  <script src="js/editor/canvas.js"></script>
+  <script src="js/editor/tools.js"></script>
+  <script src="js/editor/autosave.js"></script>
+  <script src="js/editor/main.js"></script>
+</body>
+</html>

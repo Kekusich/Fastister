@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fastister</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Fastister</a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card wide">
+      <p class="kicker">Добро пожаловать</p>
+      <h1>Fastister</h1>
+      <p class="lead">
+        Браузерный растровый редактор для быстрого рисования, редактирования
+        и сохранения изображений без необходимости установки и настройки
+        отдельного программного обеспечения на устройстве пользователя.
+      </p>
+
+      <div id="guest-view">
+        <a class="btn btn-block" href="editor.html">Продолжить как гость</a>
+        <p class="hint" style="margin-bottom:0">
+          В гостевом режиме можно перейти к редактору, но нельзя сохранять изображения в альбом.
+        </p>
+
+        <hr class="divider">
+
+        <div class="form-row">
+          <a class="btn btn-secondary" href="register.html">Зарегистрироваться</a>
+          <a class="btn btn-secondary" href="login.html">Авторизоваться</a>
+        </div>
+      </div>
+
+      <div id="authed-view" hidden>
+        <p class="kicker">Вы авторизованы как <b id="authed-name"></b></p>
+        <a class="btn btn-block" href="editor.html">Продолжить работу</a>
+        <p class="hint" style="margin-bottom:0">
+          Можно рисовать, сохранять работы в альбом и делиться ссылками
+        </p>
+
+        <hr class="divider">
+
+        <div class="form-row">
+          <a class="btn btn-secondary" href="profile.html">Мой профиль</a>
+          <a class="btn btn-secondary" href="album.html">Мой альбом</a>
+        </div>
+
+        <p class="hint" style="margin-bottom:0; text-align:center">
+          <a href="#" id="logout-link">Выйти из аккаунта</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      let me;
+      try {
+        me = await API.me();
+      } catch {
+        return;
+      }
+      document.getElementById("guest-view").hidden = true;
+      document.getElementById("authed-name").textContent = me.nickname;
+      document.getElementById("authed-view").hidden = false;
+
+      document.getElementById("logout-link").addEventListener("click", async (e) => {
+        e.preventDefault();
+        try { await API.logout(); } catch {}
+        location.reload();
+      });
+    });
+  </script>
+</body>
+</html>

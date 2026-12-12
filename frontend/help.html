@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Справочник - Fastister</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Fastister</a>
+    <a class="nav-btn" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>Файл</span>
+    </a>
+    <a class="nav-btn" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </a>
+    <a class="nav-btn active" href="help.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Справочник</span>
+    </a>
+    <a class="nav-btn" href="profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Профиль</span>
+    </a>
+    <a class="nav-btn" href="support.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Поддержка</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back-link" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Вернуться в редактор
+    </a>
+  </header>
+
+  <main class="page-wrap">
+    <h1 class="page-title">Справочник</h1>
+    <p class="page-sub">Краткое руководство по инструментам Fastister</p>
+
+    <div class="help-grid">
+      <div class="help-cards">
+        <div class="tool-card span-2">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+          </div>
+          <div>
+            <h3>Кисть</h3>
+            <p>Рисуйте, удерживая кнопку мыши и перемещая курсор по холсту.<br>
+               Толщина - ширина мазка в пикселях. Прозрачность - насыщенность мазка: от 0 до 100%.</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <div>
+            <h3>Палитра RGB</h3>
+            <p>Выберите цвет на круге или задайте R, G и B от 0 до 255</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+          </div>
+          <div>
+            <h3>Прямоугольник</h3>
+            <p>Зажмите кнопку мыши и протяните от угла до угла фигуры</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          </div>
+          <div>
+            <h3>Откат действия</h3>
+            <p>Undo отменяет последний шаг. Redo возвращает отмененное</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg>
+          </div>
+          <div>
+            <h3>Пипетка</h3>
+            <p>Нажмите на пиксель изображения, чтобы выбрать его цвет</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>
+          </div>
+          <div>
+            <h3>Заливка</h3>
+            <p>Нажмите внутри области, чтобы заполнить ее выбранным цветом</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+          </div>
+          <div>
+            <h3>Масштабирование</h3>
+            <p>Увеличивайте или уменьшайте масштаб для обзора холста</p>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="tc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </div>
+          <div>
+            <h3>Ластик</h3>
+            <p>Проведите по ненужному фрагменту, чтобы стереть его</p>
+          </div>
+        </div>
+
+        <div class="tool-card span-2 help-ask" style="border:0;background:none;padding:8px 4px">
+          <div>
+            <h3>Что-то работает не так?</h3>
+            <a href="support.html">Сообщить о проблеме в поддержку →</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="demo-card">
+          <h3>Кисть: толщина и прозрачность</h3>
+          <p class="dc-sub">Один цвет – разная ширина и насыщенность мазка</p>
+          <div class="demo-box">
+            <svg viewBox="0 0 380 168" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 24 C 60 4, 100 44, 144 24 S 228 4, 264 24" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+              <text x="300" y="29" fill="#c3c8d2" font-size="13">4 px · 100%</text>
+              <path d="M16 84 C 60 64, 100 104, 144 84 S 228 64, 264 84" fill="none" stroke="#3b82f6" stroke-width="12" stroke-linecap="round"/>
+              <text x="300" y="89" fill="#c3c8d2" font-size="13">12 px · 100%</text>
+              <path d="M16 144 C 60 124, 100 164, 144 144 S 228 124, 264 144" fill="none" stroke="#1d4ed8" stroke-opacity="0.45" stroke-width="12" stroke-linecap="round"/>
+              <text x="300" y="149" fill="#c3c8d2" font-size="13">12 px · 35%</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <h3>Прямоугольник + заливка</h3>
+          <p class="dc-sub">Нарисуйте замкнутый контур и залейте его цветом</p>
+          <div class="demo-box">
+            <svg viewBox="0 0 380 124" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="22" width="112" height="80" fill="none" stroke="#3b82f6" stroke-width="4"/>
+              <path d="M176 62 h44 m-12 -10 l12 10 -12 10" fill="none" stroke="#9ca3af" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="248" y="22" width="112" height="80" fill="#3b82f6"/>
+            </svg>
+          </div>
+          <div class="demo-caption">
+            <span>1. Прямоугольник</span>
+            <span>2. Заливка · RGB 59, 130, 246</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

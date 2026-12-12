@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поддержка - Fastister</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Fastister</a>
+    <a class="nav-btn" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>Файл</span>
+    </a>
+    <a class="nav-btn" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </a>
+    <a class="nav-btn" href="help.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Справочник</span>
+    </a>
+    <a class="nav-btn" href="profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Профиль</span>
+    </a>
+    <a class="nav-btn active" href="support.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Поддержка</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back-link" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Вернуться в редактор
+    </a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card wide" style="width:640px">
+      <h1 style="margin-bottom:6px">Поддержка</h1>
+      <p class="page-sub" style="margin-bottom:24px">Нашли баг или недочет? Расскажите нам, что произошло</p>
+
+      <form id="ticket-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input class="input" type="email" id="email" placeholder="example@mail.ru" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="type">Тип обращения</label>
+            <select class="input" id="type">
+              <option value="bug" selected>Сообщить о баге</option>
+              <option value="suggestion">Предложение улучшения</option>
+              <option value="question">Вопрос</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subject">Тема</label>
+          <input class="input" type="text" id="subject" minlength="5" maxlength="200" placeholder="Кратко опишите проблему" required>
+        </div>
+
+        <div class="field">
+          <label for="body">Описание</label>
+          <textarea class="input" id="body" minlength="10" maxlength="5000" required
+            placeholder="Что произошло, какие шаги к этому привели, какой браузер и ОС"></textarea>
+          <p class="hint">Укажите шаги, ожидаемый результат и то, что произошло на самом деле</p>
+        </div>
+
+        <div class="field">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Прикрепить скриншот">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            <span class="dz-link">Прикрепить скриншот</span>
+            <span id="dz-note">PNG, JPG · до 10 МБ</span>
+          </div>
+          <input type="file" id="attachment" accept="image/png,image/jpeg" hidden>
+        </div>
+
+        <hr class="divider" style="margin:18px 0">
+
+        <p class="form-error" id="form-error"></p>
+        <p class="form-ok" id="form-ok" hidden></p>
+
+        <div class="support-foot">
+          <button type="submit" class="btn">
+            Отправить сообщение
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

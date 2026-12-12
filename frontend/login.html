@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Авторизация - Fastister</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Fastister</a>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Авторизация</h1>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Электронная почта</label>
+          <input class="input" type="email" id="email" name="email" placeholder="example@mail.ru" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Пароль</label>
+          <div class="input-wrap">
+            <input class="input" type="password" id="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required>
+            <button class="eye-btn" type="button" data-target="password" title="Показать пароль" aria-label="Показать пароль">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p style="margin:8px 0 0;text-align:right"><a href="#" id="forgot-link">Забыли пароль?</a></p>
+        </div>
+
+        <p class="form-error" id="form-error"></p>
+        <button type="submit" class="btn btn-block">Авторизоваться</button>
+      </form>
+
+      <hr class="divider">
+      <p class="center-link">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    API.me().then(
+      () => location.replace("editor.html"),
+      () => {}
+    );
+  </script>
+</body>
+</html>

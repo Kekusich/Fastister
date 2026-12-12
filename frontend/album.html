@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Альбом - Fastister</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("auth-wait");</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Fastister</a>
+    <a class="nav-btn" href="editor.html" title="Перейти в редактор">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>Файл</span>
+    </a>
+    <a class="nav-btn" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </a>
+    <a class="nav-btn" href="help.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Справочник</span>
+    </a>
+    <a class="nav-btn active" href="profile.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Профиль</span>
+    </a>
+    <a class="nav-btn" href="support.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>Поддержка</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="back-link" href="editor.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Вернуться в редактор
+    </a>
+    <a class="back-link" href="#" id="logout-link">Выйти</a>
+  </header>
+
+  <main class="page-wrap">
+    <div class="album-head">
+      <div>
+        <h1 class="page-title">Альбом</h1>
+        <p class="page-sub">Все ваши сохраненные работы в одном месте</p>
+      </div>
+      <div class="album-quota">
+        <div class="q-text" id="quota-text">0 из 100 работ</div>
+        <div class="progress"><div class="progress-bar" id="quota-bar"></div></div>
+        <div class="q-pct" id="quota-pct">0%</div>
+      </div>
+    </div>
+
+    <section class="share-banner" id="share-banner" hidden>
+      <div>
+        <h3>Работа опубликована</h3>
+        <p class="sb-desc">Любой, у кого есть ссылка, может смотреть эту работу</p>
+      </div>
+      <div>
+        <p class="sb-label">Ссылка для публичного просмотра</p>
+        <div class="link-field">
+          <input id="share-url" readonly>
+          <button class="copy-btn" id="share-copy" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Копировать
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-sm" id="share-open" type="button" style="height:42px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+        Поделиться
+      </button>
+    </section>
+
+    <div class="album-toolbar">
+      <span id="count-label">Все работы · 0</span>
+      <select class="sort-select" id="sort-select" aria-label="Сортировка">
+        <option value="new">Сначала новые</option>
+        <option value="old">Сначала старые</option>
+      </select>
+    </div>
+
+    <p class="album-state" id="album-state">Загрузка…</p>
+    <div class="album-grid" id="album-grid"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/album.js"></script>
+</body>
+</html>
