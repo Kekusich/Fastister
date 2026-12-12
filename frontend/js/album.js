@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     state.textContent = "Загрузка…";
     try {
       const data = await API.listImages();
-      images = data.items;
+      images = Array.isArray(data) ? data : (data.items || []);
       ALBUM_LIMIT = data.limit || 100;
     } catch (err) {
       state.textContent = `Не удалось загрузить альбом: ${err.message}`;
