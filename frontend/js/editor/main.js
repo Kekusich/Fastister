@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const $ = (id) => document.getElementById(id);
 
   const ws = new Workspace($("canvas-base"), $("canvas-preview"), $("canvas-stack"));
@@ -334,6 +334,20 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeFileMenu(); });
 
+  /* ---------- Изоляция автосохранения по пользователю ---------- */
+
+  let currentUserId = null;
+  try {
+    const me = await API.me();
+    currentUserId = me.id;
+  } catch {
+    /* гость */
+  }
+
+  const userScope = currentUserId ? `u:${currentUserId}` : "guest";
+  const imageId = new URLSearchParams(location.search).get("image");
+  Autosave.setKey(imageId ? `${userScope}:album:${imageId}` : `${userScope}:canvas`);
+
   /* ---------- Новый холст (px / см / мм) ---------- */
 
   const dialog = $("new-canvas-dialog");
@@ -351,7 +365,8 @@
 
   $("new-canvas-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    Autosave.setKey("canvas");
+    if (location.search) window.history.replaceState(null, "", "editor.html");
+    Autosave.setKey(`${userScope}:canvas`);
     const unit = $("nc-unit").value;
     const dpi = Math.max(10, Math.min(1200, Number($("nc-dpi").value) || 96));
     let w = Number($("nc-width").value);
@@ -368,12 +383,14 @@
 
   /* ---------- Смена размера → показать холст, спрятать пустое состояние ---------- */
 
+  let suppressAutosave = false;
+
   ws.onSizeChange = (w, h) => {
     emptyState.hidden = true;
     ws.stack.hidden = false;
     $("info-size").textContent = `${w} × ${h}`;
     updateThumb();
-    Autosave.schedule();
+    if (!suppressAutosave) Autosave.schedule();
   };
 
   /* ---------- Скачать на устройство ---------- */
@@ -403,8 +420,9 @@
     fileInput.value = "";
 
     if (!file) return;
-    Autosave.setKey("canvas");
-    
+    if (location.search) window.history.replaceState(null, "", "editor.html");
+    Autosave.setKey(`${userScope}:canvas`);
+
     try {
       const bitmap = await createImageBitmap(file);
       await ws.loadImage(bitmap);
@@ -420,9 +438,8 @@
   $("mi-save").addEventListener("click", async () => {
     closeFileMenu();
     if (!ws.ready) { showToast("Сначала создайте холст"); return; }
-    let me;
     try {
-      me = await API.me();
+      await API.me();
     } catch {
       if (confirm("Сохранение в альбом доступно после входа. Перейти к авторизации?")) {
         location.href = "login.html";
@@ -440,22 +457,28 @@
     }
   });
 
-  /* ---------- Загрузка работы из альбома ---------- */
-
-  const imageId = new URLSearchParams(location.search).get("image");
-  if (imageId) Autosave.setKey(`album:${imageId}`);
+  /* ---------- Загрузка работы из альбома или автосохранения ---------- */
 
   if (imageId) {
+    if (!currentUserId) {
+      location.replace("login.html");
+      return;
+    }
     Autosave.init(ws, showToast).then(async (restored) => {
-      if (restored) { history.clear(); return; }
+      if (restored) {
+        history.clear();
+        return;
+      }
       try {
-        await API.me();
         const res = await fetch(API.imageFileUrl(imageId), { credentials: "same-origin" });
         if (!res.ok) throw new Error();
         const blob = await res.blob();
+        suppressAutosave = true;
         await ws.loadImage(await createImageBitmap(blob));
+        suppressAutosave = false;
         history.clear();
       } catch {
+        suppressAutosave = false;
         alert("Не удалось открыть работу из альбома");
       }
     });
@@ -466,14 +489,6 @@
       showToast(`Восстановлен последний холст ${ws.width} × ${ws.height} px`);
     });
   }
-
-  /* ---------- Автосохранение: холст переживает перезагрузку страницы ---------- */
-
-  Autosave.init(ws, showToast, { restore: !imageId }).then((restored) => {
-    if (!restored) return;
-    history.clear();
-    showToast(`Восстановлен последний холст ${ws.width} × ${ws.height} px`);
-  });
 
   /* ---------- Уведомления ---------- */
 
@@ -491,5 +506,4 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (el.hidden = true), 3000);
   }
-
 })();
